@@ -7,6 +7,8 @@ FROM node:22-bookworm-slim AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# Next.js projects may not include a public directory; ensure Docker has one to copy.
+RUN mkdir -p public
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npx playwright install --with-deps chromium
 RUN npm run build
