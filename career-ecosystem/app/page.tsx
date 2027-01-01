@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowDownToLine, ArrowLeft, ArrowRight, BriefcaseBusiness, Check, CheckCircle2, ChevronDown, CircleHelp, Clipboard, Download, Eye, FileText, FolderOpen, GraduationCap, LayoutDashboard, ListChecks, Mail, Menu, Mic, MoreHorizontal, Plus, Settings2, Share2, ShieldCheck, Sparkles, Trash2, UserCircle2, WandSparkles, X, BookOpen, ExternalLink, Search, Send,PanelLeftClose } from 'lucide-react';
 import { newResume, TEMPLATES, type Resume, type ResumeSection } from '@/lib/types';
 
@@ -23,7 +23,6 @@ const sectionIdeas: Record<string,string[]> = {
  'Certifications':['Certification — Issuer | Year']
 };
 function formatDate(d:string){return new Date(d).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});}
-function escapeHtml(s:string){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));}
 
 export default function Home(){
  const [view,setView]=useState<View>('home');
